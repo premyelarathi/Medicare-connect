@@ -43,7 +43,7 @@ function RegisterPage() {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/api/auth/register`, {
+      const response = await fetch(`${API_URL.replace(/\/+$/, "")}/api/auth/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -57,16 +57,27 @@ function RegisterPage() {
         })
       });
 
-      const data = await response.json();
+      const result = await response.text();
+
+      let data = {};
+
+      try {
+        data = JSON.parse(result);
+      } catch {
+        data = { message: result };
+      }
 
       if (!response.ok) {
-        setError(data.message || "Registration failed.");
-        setLoading(false);
-      } else {
-        navigate("/login", { state: { registered: true } });
+        setError(data.message || `Registration failed. Status: ${response.status}`);
+        return;
       }
+
+      navigate("/login", { state: { registered: true } });
+
     } catch (error) {
-      setError("Unable to connect to server. Please try again.");
+      console.error("Registration Error:", error);
+      setError("Unable to connect to server. Check your internet connection or server configuration.");
+    } finally {
       setLoading(false);
     }
   }
@@ -211,7 +222,11 @@ function RegisterPage() {
             </select>
           </div>
 
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && (
+            <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+              {error}
+            </p>
+          )}
 
           <button
             type="submit"
