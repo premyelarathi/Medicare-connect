@@ -1,4 +1,3 @@
-
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -18,22 +17,44 @@ dotenv.config({ path: path.join(__dirname, ".env") });
 
 const app = express();
 
+const normalizeOrigin = (url = "") => url.trim().replace(/\/+$/, "");
+
 const allowedOrigins = [
   "http://localhost:5173",
+  "http://localhost:3000",
+  "https://medicare-connect-people.vercel.app",
   "https://medicare-connect-peach.vercel.app",
-  process.env.FRONTEND_URL
-].filter(Boolean);
+  process.env.FRONTEND_URL,
+]
+  .filter(Boolean)
+  .map(normalizeOrigin);
 
-app.use(cors({
-  origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error("Not allowed by CORS"));
+const corsOptions = {
+  origin(origin, callback) {
+    if (!origin) {
+      return callback(null, true);
     }
+
+    const cleanedOrigin = normalizeOrigin(origin);
+    const isAllowed =
+      allowedOrigins.includes(cleanedOrigin) ||
+      /^https:\/\/medicare-connect-people(-[a-z0-9-]+)?\.vercel\.app$/i.test(
+        cleanedOrigin
+      );
+
+    if (isAllowed) {
+      return callback(null, true);
+    }
+
+    return callback(new Error(`Not allowed by CORS: ${origin}`));
   },
-  credentials: true
-}));
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+};
+
+app.use(cors(corsOptions));
+app.options(/.*/, cors(corsOptions));
 
 app.use(express.json());
 
@@ -53,7 +74,7 @@ app.get("/api/health", (req, res) => {
   res.status(databaseConnected ? 200 : 503).json({
     success: databaseConnected,
     api: "running",
-    database: databaseConnected ? "connected" : "unavailable"
+    database: databaseConnected ? "connected" : "unavailable",
   });
 });
 
