@@ -108,7 +108,7 @@ function LoginPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-red-600"
+                className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-red-600"
                 aria-label="Toggle password visibility"
               >
                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
@@ -124,7 +124,7 @@ function LoginPage() {
             <select
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className="w-full rounded-lg border border-gray-300 bg-white px-3 sm:px-4 py-3 text-sm sm:text-base outline-none focus:border-red-500"
+              className="w-full cursor-pointer rounded-lg border border-gray-300 bg-white px-3 sm:px-4 py-3 text-sm sm:text-base outline-none focus:border-red-500"
               required
             >
               <option value="">Select your role</option>
@@ -140,7 +140,7 @@ function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-red-600 py-3 font-semibold text-white hover:bg-red-700 disabled:opacity-50"
+            className="w-full cursor-pointer rounded-lg bg-red-600 py-3 font-semibold text-white hover:bg-red-700 disabled:opacity-50"
           >
             {loading ? "Logging in..." : "Login"}
           </button>
@@ -149,7 +149,7 @@ function LoginPage() {
 
         <p className="mt-5 sm:mt-6 text-center text-xs sm:text-sm text-gray-500">
           Don't have an account?{" "}
-          <Link to="/register" className="font-semibold text-red-600 hover:underline">
+          <Link to="/register" className="cursor-pointer font-semibold text-red-600 hover:underline">
             Sign Up
           </Link>
         </p>

@@ -57,7 +57,7 @@ function Navbar() {
 
       <button
         onClick={() => setMenuOpen(!menuOpen)}
-        className="md:hidden text-gray-800 p-2"
+        className="md:hidden cursor-pointer text-gray-800 p-2"
         aria-label="Toggle menu"
       >
         {menuOpen ? <X size={27} /> : <Menu size={27} />}
@@ -65,15 +65,15 @@ function Navbar() {
 
       {menuOpen && (
         <div className="absolute top-full left-0 w-full bg-white shadow-lg z-50 flex flex-col items-center gap-5 py-6 md:hidden font-medium">
-          <div onClick={() => setMenuOpen(false)}>
+          <div onClick={() => setMenuOpen(false)} className="cursor-pointer">
             <Home />
           </div>
 
-          <div onClick={() => setMenuOpen(false)}>
+          <div onClick={() => setMenuOpen(false)} className="cursor-pointer">
             <About />
           </div>
 
-          <div onClick={() => setMenuOpen(false)}>
+          <div onClick={() => setMenuOpen(false)} className="cursor-pointer">
             <Contact />
           </div>
 
@@ -82,7 +82,7 @@ function Navbar() {
               {user.name || user.fullName || user.username || "User"} ({user.role})
             </div>
           ) : (
-            <div onClick={() => setMenuOpen(false)}>
+            <div onClick={() => setMenuOpen(false)} className="cursor-pointer">
               <Login />
             </div>
           )}

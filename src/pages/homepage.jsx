@@ -29,14 +29,14 @@ function HomePage() {
           <div className="flex flex-col sm:flex-row justify-center md:justify-start gap-3 sm:gap-4 mt-7 sm:mt-8">
             <Link
               to="/login"
-              className="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 text-center"
+              className="cursor-pointer bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 text-center"
             >
               Get Started
             </Link>
 
             <Link
               to="/about"
-              className="border border-gray-300 px-6 py-3 rounded-lg hover:bg-gray-100 text-center"
+              className="cursor-pointer border border-gray-300 px-6 py-3 rounded-lg hover:bg-gray-100 text-center"
             >
               Learn More
             </Link>
@@ -148,7 +148,7 @@ function HomePage() {
 
         <Link
           to="/login"
-          className="inline-flex items-center justify-center gap-2 bg-white text-red-600 px-6 py-3 rounded-lg mt-7 font-semibold hover:bg-gray-100"
+          className="inline-flex cursor-pointer items-center justify-center gap-2 bg-white text-red-600 px-6 py-3 rounded-lg mt-7 font-semibold hover:bg-gray-100"
         >
           Get Started
           <ArrowRight size={18} />

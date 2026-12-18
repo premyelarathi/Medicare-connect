@@ -316,7 +316,7 @@ function PatientDashboard() {
             ? `View ${type} image`
             : `No ${type} image`
         }
-        className="flex h-28 w-24 shrink-0 flex-col items-center justify-center overflow-hidden rounded-lg border border-gray-300 bg-gray-50 disabled:cursor-default"
+        className="flex h-28 w-24 shrink-0 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg border border-gray-300 bg-gray-50 disabled:cursor-default"
       >
         {imageUrl && !hasError ? (
           <img
@@ -356,7 +356,7 @@ function PatientDashboard() {
 
           <button
             onClick={handleLogout}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-red-600 px-5 py-3 text-white hover:bg-red-700 sm:w-auto"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-red-600 px-5 py-3 text-white hover:bg-red-700 sm:w-auto"
           >
             <LogOut size={18} />
             Logout
@@ -410,7 +410,7 @@ function PatientDashboard() {
 
                 <button
                   onClick={() => markNotificationRead(notification._id)}
-                  className="w-full shrink-0 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 sm:w-auto"
+                  className="w-full shrink-0 cursor-pointer rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 sm:w-auto"
                 >
                   Mark as Read
                 </button>
@@ -431,7 +431,7 @@ function PatientDashboard() {
 
             <button
               onClick={() => setError("")}
-              className="shrink-0"
+              className="cursor-pointer shrink-0"
               aria-label="Close error"
             >
               <X size={18} />
@@ -524,7 +524,7 @@ function PatientDashboard() {
                               isConfirming ||
                               medicine.quantity < medicine.doseQuantity
                             }
-                            className="flex w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-green-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-gray-400 sm:w-auto sm:px-5 sm:text-base"
+                            className="flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg bg-green-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-gray-400 sm:w-auto sm:px-5 sm:text-base"
                           >
                             {isConfirming ? (
                               <>
@@ -561,11 +561,11 @@ function PatientDashboard() {
       {selectedImage && (
         <div
           onClick={() => setSelectedImage("")}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          className="fixed inset-0 z-50 flex cursor-pointer items-center justify-center bg-black/80 p-4"
         >
           <button
             onClick={() => setSelectedImage("")}
-            className="absolute right-4 top-4 rounded-full bg-white p-2 text-gray-800 hover:bg-gray-200"
+            className="absolute right-4 top-4 cursor-pointer rounded-full bg-white p-2 text-gray-800 hover:bg-gray-200"
             aria-label="Close image preview"
           >
             <X size={24} />

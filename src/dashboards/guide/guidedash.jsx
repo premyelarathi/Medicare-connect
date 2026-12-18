@@ -530,7 +530,7 @@ function GuideDashboard() {
           <button
             type="button"
             onClick={() => removeScheduleImage(slot, index, imageType)}
-            className="mt-2 flex items-center gap-1 text-sm text-red-600"
+            className="mt-2 flex cursor-pointer items-center gap-1 text-sm text-red-600"
           >
             <X size={16} />
             Remove {title}
@@ -552,7 +552,7 @@ function GuideDashboard() {
             type="time"
             value={time}
             onChange={e => setTime(e.target.value)}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 sm:w-auto"
+            className="w-full cursor-pointer rounded-lg border border-gray-300 px-3 py-2 sm:w-auto"
           />
         </div>
 
@@ -566,7 +566,7 @@ function GuideDashboard() {
               <button
                 type="button"
                 onClick={() => removeMedicineRow(slot, index)}
-                className="rounded-lg bg-red-50 p-2 text-red-600 hover:bg-red-100"
+                className="cursor-pointer rounded-lg bg-red-50 p-2 text-red-600 hover:bg-red-100"
                 title="Remove medicine"
               >
                 <X size={18} />
@@ -611,7 +611,7 @@ function GuideDashboard() {
                 <select
                   value={medicine.foodTiming}
                   onChange={e => updateMedicineRow(slot, index, "foodTiming", e.target.value)}
-                  className="w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-3 outline-none focus:border-red-500 sm:px-4"
+                  className="w-full cursor-pointer min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-3 outline-none focus:border-red-500 sm:px-4"
                   required
                 >
                   <option value="before_food">Before Food</option>
@@ -662,7 +662,7 @@ function GuideDashboard() {
         <button
           type="button"
           onClick={() => addMedicineRow(slot)}
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-red-50 px-4 py-3 font-medium text-red-600 hover:bg-red-100 sm:w-auto"
+          className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-red-50 px-4 py-3 font-medium text-red-600 hover:bg-red-100 sm:w-auto"
         >
           <Plus size={18} />
           Add Medicine
@@ -679,7 +679,7 @@ function GuideDashboard() {
         type="button"
         disabled={!imageUrl}
         onClick={() => imageUrl && setSelectedImage(imageUrl)}
-        className="flex h-28 w-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-gray-300 bg-gray-50 disabled:cursor-default"
+        className="flex h-28 w-24 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-gray-300 bg-gray-50 disabled:cursor-default"
         title={imageUrl ? `View ${title}` : `No ${title}`}
       >
         {imageUrl ? (
@@ -745,7 +745,7 @@ function GuideDashboard() {
                         type="button"
                         onClick={() => handleDeleteMedicine(medicine._id)}
                         disabled={deletingMedicine === medicine._id}
-                        className="shrink-0 rounded-lg bg-red-50 p-2 text-red-600 hover:bg-red-100 disabled:opacity-50"
+                        className="shrink-0 cursor-pointer rounded-lg bg-red-50 p-2 text-red-600 hover:bg-red-100 disabled:opacity-50"
                         title="Remove Medicine"
                       >
                         {deletingMedicine === medicine._id ? (
@@ -803,7 +803,7 @@ function GuideDashboard() {
 
           <button
             onClick={handleLogout}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-red-600 px-5 py-3 text-white hover:bg-red-700 sm:w-auto"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-red-600 px-5 py-3 text-white hover:bg-red-700 sm:w-auto"
           >
             <LogOut size={18} />
             Logout
@@ -875,7 +875,7 @@ function GuideDashboard() {
 
                   <button
                     onClick={() => markNotificationRead(notification._id)}
-                    className="w-full shrink-0 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 sm:w-auto"
+                    className="w-full shrink-0 cursor-pointer rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 sm:w-auto"
                   >
                     Mark as Read
                   </button>
@@ -912,7 +912,7 @@ function GuideDashboard() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-red-600 px-6 py-3 font-semibold text-white hover:bg-red-700 disabled:opacity-50 sm:w-auto sm:shrink-0"
+              className="w-full cursor-pointer rounded-lg bg-red-600 px-6 py-3 font-semibold text-white hover:bg-red-700 disabled:opacity-50 sm:w-auto sm:shrink-0"
             >
               {loading ? "Adding..." : "Add Patient"}
             </button>
@@ -951,7 +951,7 @@ function GuideDashboard() {
                 setMedicineMessage("");
                 setMedicineError("");
               }}
-              className="w-full min-w-0 rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-red-500"
+              className="w-full cursor-pointer min-w-0 rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-red-500"
             >
               <option value="">Choose Patient</option>
               {patients.map(patient => (
@@ -1028,7 +1028,7 @@ function GuideDashboard() {
                   setMedicineMessage("");
                   setMedicineError("");
                 }}
-                className="w-full min-w-0 rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-red-500"
+                className="w-full cursor-pointer min-w-0 rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-red-500"
                 required
               >
                 <option value="">Choose Patient</option>
@@ -1060,7 +1060,7 @@ function GuideDashboard() {
             <button
               type="submit"
               disabled={medicineLoading || patients.length === 0}
-              className="w-full rounded-lg bg-red-600 px-6 py-3 font-semibold text-white hover:bg-red-700 disabled:opacity-50"
+              className="w-full cursor-pointer rounded-lg bg-red-600 px-6 py-3 font-semibold text-white hover:bg-red-700 disabled:opacity-50"
             >
               {medicineLoading ? "Uploading..." : "Save Medicine"}
             </button>
@@ -1082,7 +1082,7 @@ function GuideDashboard() {
                     setPatientId(patient._id || patient.id);
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
-                  className={`min-w-0 rounded-lg border p-4 text-left transition hover:border-red-400 ${
+                  className={`min-w-0 cursor-pointer rounded-lg border p-4 text-left transition hover:border-red-400 ${
                     patientId === (patient._id || patient.id)
                       ? "border-red-500 bg-red-50"
                       : "border-gray-200"
@@ -1108,12 +1108,12 @@ function GuideDashboard() {
       {selectedImage && (
         <div
           onClick={() => setSelectedImage("")}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          className="fixed inset-0 z-50 flex cursor-pointer items-center justify-center bg-black/80 p-4"
         >
           <button
             type="button"
             onClick={() => setSelectedImage("")}
-            className="absolute right-4 top-4 rounded-full bg-white p-2 text-gray-800 hover:bg-gray-200"
+            className="absolute right-4 top-4 cursor-pointer rounded-full bg-white p-2 text-gray-800 hover:bg-gray-200"
             aria-label="Close image preview"
           >
             <X size={24} />
