@@ -1,94 +1,102 @@
+
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import mongoose from "mongoose";
 import path from "path";
 import { fileURLToPath } from "url";
 
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
-import patientRoutes from "./routes/patientRoutes.js";
 import medicineRoutes from "./routes/medicineRoutes.js";
+import patientRoutes from "./routes/patientRoutes.js";
+import doseRoutes from "./routes/doseRoutes.js";
+import notificationRoutes from "./routes/notificationRoutes.js";
+
+dotenv.config();
+
+const app = express();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-dotenv.config({ path: path.join(__dirname, ".env") });
-
-const app = express();
-
-const normalizeOrigin = (url = "") => url.trim().replace(/\/+$/, "");
-
 const allowedOrigins = [
-  "http://localhost:5173",
-  "http://localhost:3000",
   "https://medicare-connect-people.vercel.app",
-  "https://medicare-connect-peach.vercel.app",
-  process.env.FRONTEND_URL,
-]
-  .filter(Boolean)
-  .map(normalizeOrigin);
+  "http://localhost:5173",
+  "http://localhost:3000"
+];
+
+if (process.env.CLIENT_URL) {
+  allowedOrigins.push(process.env.CLIENT_URL.replace(/\/+$/, ""));
+}
+
+if (process.env.FRONTEND_URL) {
+  allowedOrigins.push(process.env.FRONTEND_URL.replace(/\/+$/, ""));
+}
 
 const corsOptions = {
-  origin(origin, callback) {
-    if (!origin) {
+  origin: (origin, callback) => {
+    if (!origin) return callback(null, true);
+
+    if (allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
 
-    const cleanedOrigin = normalizeOrigin(origin);
-    const isAllowed =
-      allowedOrigins.includes(cleanedOrigin) ||
-      /^https:\/\/medicare-connect-people(-[a-z0-9-]+)?\.vercel\.app$/i.test(
-        cleanedOrigin
-      );
-
-    if (isAllowed) {
-      return callback(null, true);
-    }
-
-    return callback(new Error(`Not allowed by CORS: ${origin}`));
+    return callback(null, false);
   },
-  credentials: true,
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true
 };
 
 app.use(cors(corsOptions));
-app.options(/.*/, cors(corsOptions));
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-app.use("/api/auth", authRoutes);
-app.use("/api/patients", patientRoutes);
-app.use("/api/medicines", medicineRoutes);
-
 app.get("/", (req, res) => {
-  res.send("MediCare Connect Backend Running");
-});
-
-app.get("/api/health", (req, res) => {
-  const databaseConnected = mongoose.connection.readyState === 1;
-
-  res.status(databaseConnected ? 200 : 503).json({
-    success: databaseConnected,
-    api: "running",
-    database: databaseConnected ? "connected" : "unavailable",
+  res.status(200).json({
+    status: "ok",
+    service: "medicare-connect-backend"
   });
 });
 
-const PORT = Number(process.env.PORT) || 5000;
+app.use("/api/auth", authRoutes);
+app.use("/api/medicines", medicineRoutes);
+app.use("/api/patients", patientRoutes);
+app.use("/api/doses", doseRoutes);
+app.use("/api/notifications", notificationRoutes);
 
-function connectDatabase() {
-  connectDB().catch((error) => {
-    console.error("MongoDB connection failed:", error.message);
-    setTimeout(connectDatabase, 10000).unref();
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: `Route not found: ${req.method} ${req.originalUrl}`
   });
-}
-
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
 });
 
-connectDatabase();
+app.use((err, req, res, next) => {
+  console.error("Server error:", err);
+
+  res.status(err.status || 500).json({
+    success: false,
+    message: err.message || "Internal server error"
+  });
+});
+
+const PORT = process.env.PORT || 5005;
+
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (err) {
+    console.error("Failed to start server:", err);
+    process.exit(1);
+  }
+};
+
+startServer();

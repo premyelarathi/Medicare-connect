@@ -58,7 +58,6 @@ function RegisterPage() {
       });
 
       const result = await response.text();
-
       let data = {};
 
       try {
@@ -83,18 +82,19 @@ function RegisterPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-red-50 px-4 py-10">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
+    <div className="flex min-h-[calc(100vh-72px)] items-center justify-center bg-red-50 px-3 py-8 sm:px-6 sm:py-12">
 
-        <h1 className="mb-2 text-center text-3xl font-bold text-gray-900">
+      <div className="w-full max-w-md rounded-2xl bg-white p-5 sm:p-8 shadow-lg">
+
+        <h1 className="mb-2 text-center text-2xl sm:text-3xl font-bold text-gray-900">
           Create Account
         </h1>
 
-        <p className="mb-8 text-center text-sm text-gray-500">
+        <p className="mb-6 sm:mb-8 text-center text-xs sm:text-sm text-gray-500">
           Join MediCare Connect
         </p>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4 sm:gap-5">
 
           <div>
             <label className="mb-2 block text-sm font-medium text-gray-700">
@@ -105,7 +105,7 @@ function RegisterPage() {
               placeholder="Enter your full name"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-red-500"
+              className="w-full rounded-lg border border-gray-300 px-3 sm:px-4 py-3 text-sm sm:text-base outline-none focus:border-red-500"
               required
             />
           </div>
@@ -114,8 +114,8 @@ function RegisterPage() {
             <label className="mb-2 block text-sm font-medium text-gray-700">
               Phone Number
             </label>
-            <div className="flex">
-              <span className="flex items-center rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 px-4 text-gray-600">
+            <div className="flex w-full">
+              <span className="flex items-center rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 px-3 sm:px-4 text-sm sm:text-base text-gray-600">
                 +91
               </span>
               <input
@@ -125,7 +125,7 @@ function RegisterPage() {
                 onChange={(e) => setPhone(e.target.value)}
                 pattern="[6-9][0-9]{9}"
                 maxLength="10"
-                className="w-full rounded-r-lg border border-gray-300 px-4 py-3 outline-none focus:border-red-500"
+                className="min-w-0 flex-1 rounded-r-lg border border-gray-300 px-3 sm:px-4 py-3 text-sm sm:text-base outline-none focus:border-red-500"
                 required
               />
             </div>
@@ -140,7 +140,7 @@ function RegisterPage() {
               placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-red-500"
+              className="w-full rounded-lg border border-gray-300 px-3 sm:px-4 py-3 text-sm sm:text-base outline-none focus:border-red-500"
               required
             />
           </div>
@@ -149,15 +149,17 @@ function RegisterPage() {
             <label className="mb-2 block text-sm font-medium text-gray-700">
               Password
             </label>
+
             <div className="relative">
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder="Create a password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-lg border border-gray-300 px-4 py-3 pr-12 outline-none focus:border-red-500"
+                className="w-full rounded-lg border border-gray-300 px-3 sm:px-4 py-3 pr-12 text-sm sm:text-base outline-none focus:border-red-500"
                 required
               />
+
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
@@ -169,7 +171,7 @@ function RegisterPage() {
             </div>
 
             {password && (
-              <div className="mt-3 space-y-1">
+              <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {checks.map((check) => (
                   <p
                     key={check.label}
@@ -186,15 +188,17 @@ function RegisterPage() {
             <label className="mb-2 block text-sm font-medium text-gray-700">
               Confirm Password
             </label>
+
             <div className="relative">
               <input
                 type={showConfirmPassword ? "text" : "password"}
                 placeholder="Confirm your password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full rounded-lg border border-gray-300 px-4 py-3 pr-12 outline-none focus:border-red-500"
+                className="w-full rounded-lg border border-gray-300 px-3 sm:px-4 py-3 pr-12 text-sm sm:text-base outline-none focus:border-red-500"
                 required
               />
+
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
@@ -213,7 +217,7 @@ function RegisterPage() {
             <select
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-red-500"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3 sm:px-4 py-3 text-sm sm:text-base outline-none focus:border-red-500"
               required
             >
               <option value="" disabled>Select your role</option>
@@ -223,7 +227,7 @@ function RegisterPage() {
           </div>
 
           {error && (
-            <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+            <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600 break-words">
               {error}
             </p>
           )}
@@ -231,14 +235,14 @@ function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="mt-2 rounded-lg bg-red-600 py-3 font-semibold text-white hover:bg-red-700 disabled:opacity-50"
+            className="mt-2 w-full rounded-lg bg-red-600 py-3 font-semibold text-white hover:bg-red-700 disabled:opacity-50"
           >
             {loading ? "Registering..." : "Create Account"}
           </button>
 
         </form>
 
-        <p className="mt-6 text-center text-sm text-gray-500">
+        <p className="mt-5 sm:mt-6 text-center text-xs sm:text-sm text-gray-500">
           Already have an account?{" "}
           <Link to="/login" className="font-semibold text-red-600 hover:underline">
             Login

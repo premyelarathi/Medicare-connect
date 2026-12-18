@@ -21,6 +21,11 @@ const medicineSchema = new mongoose.Schema({
     type: String,
     default: ""
   },
+  foodTiming: {
+    type: String,
+    enum: ["before_food", "after_food"],
+    default: "after_food"
+  },
   doseQuantity: {
     type: Number,
     required: true,
